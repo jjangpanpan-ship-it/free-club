@@ -79,7 +79,10 @@ footer img{width:36px;vertical-align:middle;margin-right:8px}
 // id = 사진 폴더 이름 (photos/id/ 폴더에 사진을 넣으면 자동으로 나타납니다)
 const clubs=[
   {id:"baseball",name:"야구동아리",emoji:"⚾",members:15,desc:"매주 금요일마다 모여서 티볼, 야구 등을 하는 동아리"},
-  {id:"debate",name:"논쟁과 숙의",emoji:"📚",members:7,desc:"매달 모여서 책을 읽고 교장쌤과 논의하고 숙의하는 동아리"}
+  {id:"debate",name:"논쟁과 숙의",emoji:"📚",members:7,desc:"매달 모여서 책을 읽고 교장쌤과 논의하고 숙의하는 동아리"},
+  {id:"runners",name:"러너스 미들",emoji:"🏃",members:19,desc:"화, 수, 목 아침마다 모여 학교에서 마라톤을 준비하는 동아리(교장쌤 주도)"},
+  {id:"catchball",name:"캐치볼 동아리",emoji:"🥎",members:"자율 참여",desc:"매주 수요일 점심시간마다 교장쌤과 캐치볼"},
+  {id:"thinking",name:"생각발전소-도서자율동아리",emoji:"💡",members:3,desc:"매주 월요일 점심시간 도서실에서 모여 읽은 책에 대한 의견 공유"}
 ];
 const REPO_OVERRIDE=""; // 보통 비워두세요. (예: "myid/gwanak") GitHub Pages 주소에서 자동 인식합니다.
 const $=id=>document.getElementById(id);
@@ -92,7 +95,7 @@ function detectRepo(){
 }
 const repo=detectRepo();
 function render(list){
-  grid.innerHTML=list.map(c=>`<article class="card"><div class="emoji">${c.emoji}</div><h2>${esc(c.name)}</h2><span class="badge">👥 ${c.members}명</span><p>${esc(c.desc)}</p><div class="gallery" id="g-${c.id}"></div></article>`).join('');
+  grid.innerHTML=list.map(c=>`<article class="card"><div class="emoji">${c.emoji}</div><h2>${esc(c.name)}</h2><span class="badge">👥 ${typeof c.members==="number"?c.members+"명":esc(c.members)}</span><p>${esc(c.desc)}</p><div class="gallery" id="g-${c.id}"></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
   list.forEach(loadPhotos);
 }
